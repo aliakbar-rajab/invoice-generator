@@ -447,7 +447,7 @@
   border-radius: 7px;
   background: #fafafa;
 }
-.settings-stamp-preview img { display: block; max-width: 92%; max-height: 92%; object-fit: contain; filter: grayscale(1); }
+.settings-stamp-preview img { display: block; max-width: 92%; max-height: 92%; object-fit: contain; }
 .settings-stamp-preview img[hidden] { display: none; }
 .settings-stamp-preview span { color: #898b91; font-size: 8.5px; text-align: center; }
 

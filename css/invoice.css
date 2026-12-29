@@ -452,10 +452,9 @@ body {
   padding: 1mm;
 }
 
-/* Greyscaled so the on-screen sheet matches what the mono laser produces;
-   the source artwork stays untouched. Same for the stamp below. */
-.inv-logo,
-.inv-signature-stamp {
+/* Greyscaled so the on-screen header mark matches the monochrome layout;
+   stamps keep their own blue ink color on screen and in PDF/color print. */
+.inv-logo {
   filter: grayscale(1);
 }
 
