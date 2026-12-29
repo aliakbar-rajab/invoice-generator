@@ -133,6 +133,18 @@
       phones: "۰۲۱-۸۸۸۸۸۲۸۰ / ۰۲۱-۸۸۸۸۸۷۸۰ / ۰۲۱-۸۸۸۸۸۱۲۲",
       website: "www.karaborj.com",
     },
+    pakhshKnaufEsmaeilpour: {
+      label: "پخش کناف اسماعیل پور",
+      logo: "assets/logo-pakhsh-knauf-esmaeilpour.png",
+      stamp: "assets/stamp-pakhsh-knauf-esmaeilpour.png",
+      name: "پخش کناف اسماعیل پور",
+      sellerName: "اسماعیل پور",
+      nationalId: "",
+      address: "اتوبان آزادگان، اتوبان آیت الله سعیدی، شمال کوچه کریمی، پلاک ۵۸",
+      postalCode: "",
+      phones: "۰۹۱۲۳۳۰۰۸۱۵",
+      website: "",
+    },
     other: {
       label: "سایر",
       logo: "",
@@ -145,7 +157,7 @@
       website: "",
     },
   };
-  var BUILT_IN_PROFILE_ORDER = ["fouladBonyan", "karaBorjParseh"];
+  var BUILT_IN_PROFILE_ORDER = ["fouladBonyan", "karaBorjParseh", "pakhshKnaufEsmaeilpour"];
   var DEFAULT_PROFILE_KEY = "fouladBonyan";
 
   // Pristine copies of the shipped profiles, taken before
@@ -593,9 +605,13 @@
     Object.keys(profileOverrides).forEach(function (key) {
       if (!COMPANY_PROFILES[key] || COMPANY_PROFILES[key].userCreated) return;
       var override = profileOverrides[key] || {};
+      var originalName = COMPANY_PROFILES[key].name;
       ["label", "name", "nationalId", "address", "postalCode", "phones", "website"].forEach(function (field) {
         if (override[field] != null) COMPANY_PROFILES[key][field] = String(override[field]);
       });
+      if (override.name != null && String(override.name) !== originalName) {
+        delete COMPANY_PROFILES[key].sellerName;
+      }
     });
 
     // Presence of the key, not truthiness of its value: a stored "" is the
@@ -854,7 +870,7 @@
   // applyInvoiceData below so it can't drift between them.
   function sellerFromProfile(profile) {
     return {
-      name: profile.name,
+      name: profile.sellerName != null ? profile.sellerName : profile.name,
       nationalId: profile.nationalId,
       address: profile.address,
       postalCode: profile.postalCode,
@@ -1405,6 +1421,9 @@
       phones: toPersianDigits(companyEditorPhonesEl.value.trim()),
       website: companyEditorWebsiteEl.value.trim(),
     }, editingExisting ? !!previousProfile.userCreated : true);
+    if (editingExisting && previousProfile.sellerName != null && name === previousProfile.name) {
+      profile.sellerName = previousProfile.sellerName;
+    }
 
     COMPANY_PROFILES[profileKey] = profile;
     try {

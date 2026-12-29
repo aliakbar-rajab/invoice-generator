@@ -279,7 +279,7 @@ test("a user-created company can be deleted and stays deleted", async ({ page })
 
   await expect(page.locator("#toolbar-status")).toContainText("حذف شد");
   await expect(page.locator("#company-profile option")).toHaveText([
-    "بنیان فولاد داریا", "کارا برج پارسه", "سایر"
+    "بنیان فولاد داریا", "کارا برج پارسه", "پخش کناف اسماعیل پور", "سایر"
   ]);
   // The document moved onto the default company rather than staying branded
   // by one the app no longer knows.
@@ -296,7 +296,7 @@ test("a user-created company can be deleted and stays deleted", async ({ page })
   await page.reload();
   await expect(page.locator("#inv-rows tr")).toHaveCount(7);
   await expect(page.locator("#company-profile option")).toHaveText([
-    "بنیان فولاد داریا", "کارا برج پارسه", "سایر"
+    "بنیان فولاد داریا", "کارا برج پارسه", "پخش کناف اسماعیل پور", "سایر"
   ]);
 });
 

@@ -155,7 +155,7 @@ test("an invoice saved under a deleted company opens under «سایر» without 
   await expect(page.locator("#company-profile")).toHaveValue("other");
   await expect(page.locator("#inv-company-name")).toHaveText("شرکت حذف‌شده");
   await expect(page.locator('[data-field="seller.address"]')).toHaveValue("نشانی قدیمی");
-  await expect(page.locator("#company-profile option")).toHaveText(["بنیان فولاد داریا", "کارا برج پارسه", "سایر"]);
+  await expect(page.locator("#company-profile option")).toHaveText(["بنیان فولاد داریا", "کارا برج پارسه", "پخش کناف اسماعیل پور", "سایر"]);
   expect(await page.evaluate(() => localStorage.getItem("preinvoice.companyProfiles.v1"))).toBeNull();
 });
 

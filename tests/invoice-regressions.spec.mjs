@@ -1265,3 +1265,26 @@ test("company editor allows setting and persisting a permanent company stamp on 
   expect(created.stamp).toMatch(/^data:image\//);
 });
 
+test("selecting built-in پخش کناف اسماعیل پور populates seller details, logo, and stamp", async ({ page }) => {
+  await openApp(page);
+  const options = await page.locator("#company-profile option").allTextContents();
+  expect(options).toContain("پخش کناف اسماعیل پور");
+
+  await page.locator("#company-profile").selectOption("pakhshKnaufEsmaeilpour");
+
+  await expect(page.locator("#inv-company-name")).toHaveText("پخش کناف اسماعیل پور");
+  await expect(page.locator('[data-field="seller.name"]')).toHaveValue("اسماعیل پور");
+  await expect(page.locator('[data-field="seller.address"]')).toHaveValue("اتوبان آزادگان، اتوبان آیت الله سعیدی، شمال کوچه کریمی، پلاک ۵۸");
+  await expect(page.locator('[data-field="seller.postalCode"]')).toHaveValue("");
+  await expect(page.locator('[data-field="seller.nationalId"]')).toHaveValue("");
+  await expect(page.locator('[data-field="seller.phone"]')).toHaveValue("۰۹۱۲۳۳۰۰۸۱۵");
+  await expect(page.locator('[data-field="company.website"]')).toHaveValue("");
+
+  await expect(page.locator("#inv-logo")).toBeVisible();
+  await expect(page.locator("#inv-logo")).toHaveAttribute("src", "assets/logo-pakhsh-knauf-esmaeilpour.png");
+  await expect(page.locator("#inv-stamp")).toBeVisible();
+  await expect(page.locator("#inv-stamp")).toHaveAttribute("src", "assets/stamp-pakhsh-knauf-esmaeilpour.png");
+  await expect(page.locator("#include-stamp")).toBeChecked();
+  await expect(page.locator("#include-stamp")).toBeEnabled();
+});
+
