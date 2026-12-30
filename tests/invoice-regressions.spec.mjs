@@ -1288,3 +1288,26 @@ test("selecting built-in پخش کناف اسماعیل پور populates seller 
   await expect(page.locator("#include-stamp")).toBeEnabled();
 });
 
+test("selecting built-in پخش کناف شمس populates seller details, logo, and blue stamp", async ({ page }) => {
+  await openApp(page);
+  const options = await page.locator("#company-profile option").allTextContents();
+  expect(options).toContain("پخش کناف شمس");
+
+  await page.locator("#company-profile").selectOption("pakhshKnaufShams");
+
+  await expect(page.locator("#inv-company-name")).toHaveText("پخش کناف شمس");
+  await expect(page.locator('[data-field="seller.name"]')).toHaveValue("پخش کناف شمس");
+  await expect(page.locator('[data-field="seller.address"]')).toHaveValue("تهران، تهرانپارس، بلوار فرجام شرقی، خیابان گلشنی (۱۱۷)، پلاک ۴۲");
+  await expect(page.locator('[data-field="seller.postalCode"]')).toHaveValue("");
+  await expect(page.locator('[data-field="seller.nationalId"]')).toHaveValue("");
+  await expect(page.locator('[data-field="seller.phone"]')).toHaveValue("۰۹۰۳۱۲۵۹۳۶۲");
+  await expect(page.locator('[data-field="company.website"]')).toHaveValue("");
+
+  await expect(page.locator("#inv-logo")).toBeVisible();
+  await expect(page.locator("#inv-logo")).toHaveAttribute("src", "assets/logo-pakhsh-knauf-shams.png");
+  await expect(page.locator("#inv-stamp")).toBeVisible();
+  await expect(page.locator("#inv-stamp")).toHaveAttribute("src", "assets/stamp-pakhsh-knauf-shams.png");
+  await expect(page.locator("#include-stamp")).toBeChecked();
+  await expect(page.locator("#include-stamp")).toBeEnabled();
+});
+

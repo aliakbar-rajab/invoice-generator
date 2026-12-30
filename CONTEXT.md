@@ -28,7 +28,7 @@ The client-side persistence repository for invoices.
 
 ### Company Profile (`پروفایل شرکت صادرکننده`)
 Represents an issuer identity.
-- **Built-in Profiles**: Preconfigured company identities (`fouladBonyan`, `karaBorjParseh`) shipping with fixed registration data, vector/bitmap logos, and official stamps.
+- **Built-in Profiles**: Preconfigured company identities (`fouladBonyan`, `karaBorjParseh`, `pakhshKnaufEsmaeilpour`, `pakhshKnaufShams`) shipping with fixed registration data, vector/bitmap logos, and official blue-ink stamps.
 - **Custom Profiles (`سایر`)**: User-defined companies created via the company editor, persisted in local storage along with company-specific logos and stamps.
 - **Document Overrides**: Temporary, invoice-scoped logo/stamp images that apply only to the active document without altering the stored company profile.
 

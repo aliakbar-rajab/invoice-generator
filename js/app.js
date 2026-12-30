@@ -145,6 +145,17 @@
       phones: "۰۹۱۲۳۳۰۰۸۱۵",
       website: "",
     },
+    pakhshKnaufShams: {
+      label: "پخش کناف شمس",
+      logo: "assets/logo-pakhsh-knauf-shams.png",
+      stamp: "assets/stamp-pakhsh-knauf-shams.png",
+      name: "پخش کناف شمس",
+      nationalId: "",
+      address: "تهران، تهرانپارس، بلوار فرجام شرقی، خیابان گلشنی (۱۱۷)، پلاک ۴۲",
+      postalCode: "",
+      phones: "۰۹۰۳۱۲۵۹۳۶۲",
+      website: "",
+    },
     other: {
       label: "سایر",
       logo: "",
@@ -157,7 +168,7 @@
       website: "",
     },
   };
-  var BUILT_IN_PROFILE_ORDER = ["fouladBonyan", "karaBorjParseh", "pakhshKnaufEsmaeilpour"];
+  var BUILT_IN_PROFILE_ORDER = ["fouladBonyan", "karaBorjParseh", "pakhshKnaufEsmaeilpour", "pakhshKnaufShams"];
   var DEFAULT_PROFILE_KEY = "fouladBonyan";
 
   // Pristine copies of the shipped profiles, taken before
